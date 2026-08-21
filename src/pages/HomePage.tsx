@@ -7,6 +7,7 @@ import conferenceWorkshopRoundtable from '../assets/conferences/conference-works
 import redDotTeamAward from '../assets/LI_Banner_BLR.webp';
 import { ArrowRightIcon } from '../components/ArrowRightIcon';
 import { Hero } from '../components/Hero';
+import { MotionObjectLab } from '../components/MotionObjectLab';
 import { ProjectCard } from '../components/ProjectCard';
 import { SectionHeader } from '../components/SectionHeader';
 import { categories } from '../data/categories';
@@ -22,6 +23,7 @@ import type { ProjectCardSize } from '../types/portfolio';
 import { featuredWriting } from '../data/writing';
 
 const workStreamCardPattern: ProjectCardSize[] = ['wide', 'small', 'medium', 'small'];
+const sceneTones = ['acid', 'ice', 'violet'];
 const fontReadabilityProject = getProject('font-readability-framework')!;
 const fireFlysProject = getProject('fireflys')!;
 const zeroBrushProject = getProject('zero-brush')!;
@@ -101,7 +103,12 @@ export function HomePage() {
     <div className="page-shell home-page">
       <Hero />
 
-      <section className="selected-work" id="selected-work">
+      <section
+        className="selected-work"
+        id="selected-work"
+        data-motion-label="Selected work"
+        data-motion-tone="violet"
+      >
         <SectionHeader
           eyebrow="Selected work / 01"
           title="A few ways complexity became actionable."
@@ -150,7 +157,14 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="conference-collage" aria-labelledby="conference-collage-title">
+      <MotionObjectLab />
+
+      <section
+        className="conference-collage"
+        aria-labelledby="conference-collage-title"
+        data-motion-label="Conversations"
+        data-motion-tone="coral"
+      >
         <h2 id="conference-collage-title">Keynotes, workshops &amp; industry conversations.</h2>
         <div className="conference-collage__grid">
           {conferenceImages.map((image) => (
@@ -172,7 +186,13 @@ export function HomePage() {
             : categoryProjects;
 
         return (
-          <div className="home-stream-group" key={category.slug}>
+          <div
+            className="home-stream-group"
+            key={category.slug}
+            data-motion-scene
+            data-motion-label={category.title}
+            data-motion-tone={sceneTones[categoryIndex]}
+          >
             <section className={`work-stream work-stream--${category.slug}`}>
               <SectionHeader
                 eyebrow={`${String(categoryIndex + 2).padStart(2, '0')} / ${category.eyebrow}`}
@@ -214,7 +234,7 @@ export function HomePage() {
         );
       })}
 
-      <section className="field-notes">
+      <section className="field-notes" data-motion-label="Work in motion" data-motion-tone="ice">
         <SectionHeader
           eyebrow="Field notes / 05"
           title="Experiments, methods, and work in motion."
@@ -241,7 +261,12 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="writing-preview" aria-labelledby="writing-preview-title">
+      <section
+        className="writing-preview"
+        aria-labelledby="writing-preview-title"
+        data-motion-label="Writing"
+        data-motion-tone="violet"
+      >
         <SectionHeader
           eyebrow="Field notes / Essays · 06"
           title="Longer thoughts, kept close to the work."
@@ -262,7 +287,11 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="photography-preview">
+      <section
+        className="photography-preview"
+        data-motion-label="Visual observations"
+        data-motion-tone="coral"
+      >
         <SectionHeader
           eyebrow="Visual observations / 07"
           title="Field notes in light, motion, and texture."

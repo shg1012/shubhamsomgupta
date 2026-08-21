@@ -6,7 +6,7 @@ export function NotFoundPage() {
 
   return (
     <div className="page-shell not-found-page">
-      <section className="page-hero not-found-hero">
+      <section className="page-hero not-found-hero" data-motion-label="Lost artifact" data-motion-tone="coral">
         <span className="not-found-hero__number" aria-hidden="true">
           404
         </span>

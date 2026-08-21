@@ -25,7 +25,11 @@ export function CategoryPage() {
 
   return (
     <div className={`page-shell category-page category-page--${category.slug}`}>
-      <section className="page-hero category-hero">
+      <section
+        className="page-hero category-hero"
+        data-motion-label={category.title}
+        data-motion-tone={categoryIndex === 0 ? 'acid' : categoryIndex === 1 ? 'ice' : 'violet'}
+      >
         <span className="category-hero__number" aria-hidden="true">
           {String(categoryIndex + 1).padStart(2, '0')}
         </span>
@@ -53,7 +57,11 @@ export function CategoryPage() {
         ) : null}
       </section>
 
-      <section className="category-projects">
+      <section
+        className="category-projects"
+        data-motion-label="Project index"
+        data-motion-tone={categoryIndex === 0 ? 'violet' : categoryIndex === 1 ? 'coral' : 'acid'}
+      >
         <SectionHeader
           eyebrow="Project index"
           title="Selected artifacts and case studies."

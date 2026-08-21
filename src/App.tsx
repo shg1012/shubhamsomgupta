@@ -1,10 +1,9 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
-import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
-import { GuideLauncher } from './components/GuideLauncher';
 import { Header } from './components/Header';
+import { MotionStage } from './components/MotionStage';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { guideLocationPath, readGuideSession } from './guide/guideSession';
 
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })),
@@ -17,9 +16,6 @@ const ContactPage = lazy(() =>
 );
 const HomePage = lazy(() =>
   import('./pages/HomePage').then(({ HomePage }) => ({ default: HomePage })),
-);
-const GuidePage = lazy(() =>
-  import('./pages/GuidePage').then(({ GuidePage }) => ({ default: GuidePage })),
 );
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then(({ NotFoundPage }) => ({ default: NotFoundPage })),
@@ -35,43 +31,54 @@ const WritingPage = lazy(() =>
 );
 
 function RouteEffects() {
-  const { hash, pathname, search, state } = useLocation();
-  const navigationType = useNavigationType();
+  const { hash, pathname } = useLocation();
 
   useEffect(() => {
-    const navigationState = state as { fromGuide?: boolean } | null;
-    const guideSession = readGuideSession();
-    const currentPath = guideLocationPath(pathname, search) + hash;
-    const returnedThroughBrowser = Boolean(
-      guideSession &&
-      !guideSession.isClosed &&
-      navigationType === 'POP' &&
-      !navigationState?.fromGuide &&
-      guideSession.originPath === currentPath,
-    );
-
-    if (
-      pathname.startsWith('/guide') ||
-      (navigationState?.fromGuide && pathname.startsWith('/project/')) ||
-      returnedThroughBrowser
-    ) {
+    if (hash) {
       return;
     }
 
-    window.scrollTo({
-      top: 0,
-      behavior:
-        navigationState?.fromGuide || window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'auto'
-          : 'smooth',
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    const main = document.getElementById('main-content');
+    const focusRouteHeading = () => {
+      const heading = main?.querySelector<HTMLElement>('h1');
+
+      if (!heading) {
+        return false;
+      }
+
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      return true;
+    };
+
+    if (focusRouteHeading()) {
+      return;
+    }
+
+    let timeout = 0;
+    const observer = new MutationObserver(() => {
+      if (focusRouteHeading()) {
+        observer.disconnect();
+        window.clearTimeout(timeout);
+      }
     });
 
-    if (navigationState?.fromGuide) {
-      window.requestAnimationFrame(() => {
-        document.getElementById('main-content')?.focus({ preventScroll: true });
-      });
+    if (main) {
+      observer.observe(main, { childList: true, subtree: true });
     }
-  }, [hash, navigationType, pathname, search, state]);
+
+    timeout = window.setTimeout(() => {
+      observer.disconnect();
+      main?.focus({ preventScroll: true });
+    }, 2000);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+    };
+  }, [hash, pathname]);
 
   return null;
 }
@@ -87,27 +94,15 @@ function RouteLoadingFallback() {
 }
 
 export default function App() {
-  const location = useLocation();
-  const { pathname } = location;
-  const isGuideRoute = pathname.startsWith('/guide');
-  const underlayRef = useRef<HTMLDivElement>(null);
-  const guideNavigationState = location.state as { guideBackgroundPath?: string } | null;
-  const guideSession = isGuideRoute ? readGuideSession() : null;
-  const backgroundPath =
-    guideNavigationState?.guideBackgroundPath ?? guideSession?.originPath ?? '/';
-
-  useEffect(() => {
-    underlayRef.current?.toggleAttribute('inert', isGuideRoute);
-  }, [isGuideRoute]);
-
   return (
     <>
       <RouteEffects />
-      <div ref={underlayRef} className="portfolio-underlay" aria-hidden={isGuideRoute || undefined}>
+      <MotionStage />
+      <div className="portfolio-underlay">
         <Header />
         <main id="main-content" tabIndex={-1}>
           <Suspense fallback={<RouteLoadingFallback />}>
-            <Routes location={isGuideRoute ? backgroundPath : location}>
+            <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/work/:categorySlug" element={<CategoryPage />} />
@@ -119,17 +114,9 @@ export default function App() {
             </Routes>
           </Suspense>
         </main>
-        {!isGuideRoute ? <GuideLauncher /> : null}
         <Footer />
-        {!isGuideRoute ? <ScrollToTopButton /> : null}
+        <ScrollToTopButton />
       </div>
-      {isGuideRoute ? (
-        <Suspense fallback={<RouteLoadingFallback />}>
-          <Routes>
-            <Route path="/guide/*" element={<GuidePage />} />
-          </Routes>
-        </Suspense>
-      ) : null}
     </>
   );
 }

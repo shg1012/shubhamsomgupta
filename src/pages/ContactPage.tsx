@@ -8,7 +8,7 @@ export function ContactPage() {
 
   return (
     <div className="page-shell contact-page">
-      <section className="page-hero contact-hero">
+      <section className="page-hero contact-hero" data-motion-label="Connect" data-motion-tone="acid">
         <p className="eyebrow">Contact / Start with the complicated part</p>
         <h1>Let&apos;s make a complex problem easier to understand.</h1>
         <p>
@@ -22,7 +22,12 @@ export function ContactPage() {
         </a>
       </section>
 
-      <section className="contact-directory" aria-labelledby="contact-directory-title">
+      <section
+        className="contact-directory"
+        aria-labelledby="contact-directory-title"
+        data-motion-label="Elsewhere"
+        data-motion-tone="ice"
+      >
         <div className="contact-directory__heading">
           <p className="eyebrow">Elsewhere / 01–{String(socialLinks.length).padStart(2, '0')}</p>
           <h2 id="contact-directory-title">Find the work in other places.</h2>
@@ -45,7 +50,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      <aside className="contact-note">
+      <aside className="contact-note" data-motion-label="Starting point" data-motion-tone="violet">
         <span>Good starting material</span>
         <p>A problem, a constraint, a rough brief—or simply the part that still feels unclear.</p>
       </aside>

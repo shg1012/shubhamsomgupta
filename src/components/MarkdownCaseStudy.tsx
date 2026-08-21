@@ -163,6 +163,8 @@ export function MarkdownCaseStudy({ project }: MarkdownCaseStudyProps) {
   return (
     <section
       className={`case-study-stack markdown-case-study markdown-case-study--${project.depth}`}
+      data-motion-label="Case study"
+      data-motion-tone="ice"
     >
       {headings.length > 2 ? (
         <nav className="case-study-toc glass-card" aria-label="Case study sections">

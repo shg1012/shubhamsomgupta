@@ -18,7 +18,7 @@ export function WritingPage() {
 
   return (
     <div className="page-shell writing-page">
-      <section className="page-hero writing-hero">
+      <section className="page-hero writing-hero" data-motion-label="Writing" data-motion-tone="violet">
         <button className="breadcrumb writing-hero__back" type="button" onClick={goBack}>
           <span className="breadcrumb-icon" aria-hidden="true">
             <ArrowRightIcon />
@@ -33,7 +33,12 @@ export function WritingPage() {
         </p>
       </section>
 
-      <section className="writing-index" aria-labelledby="writing-index-title">
+      <section
+        className="writing-index"
+        aria-labelledby="writing-index-title"
+        data-motion-label="Published essays"
+        data-motion-tone="ice"
+      >
         <div className="writing-index__heading">
           <p className="eyebrow">Writing / 01–{String(writingArticles.length).padStart(2, '0')}</p>
           <h2 id="writing-index-title">Published on Medium</h2>

@@ -31,10 +31,12 @@ export function PhotographyPage() {
     }
 
     const previousOverflow = document.body.style.overflow;
+    document.body.classList.add('lightbox-open');
     document.body.style.overflow = 'hidden';
     window.requestAnimationFrame(() => closeButtonRef.current?.focus());
 
     return () => {
+      document.body.classList.remove('lightbox-open');
       document.body.style.overflow = previousOverflow;
       window.requestAnimationFrame(() => lastTriggerRef.current?.focus());
     };
@@ -96,7 +98,11 @@ export function PhotographyPage() {
 
   return (
     <div className="page-shell photography-page">
-      <section className="page-hero photography-hero">
+      <section
+        className="page-hero photography-hero"
+        data-motion-label="Visual field notes"
+        data-motion-tone="coral"
+      >
         <div className="photography-hero__copy">
           <p className="eyebrow">Photography / Visual field notes</p>
           <h1>Looking closely is part of the practice.</h1>
@@ -115,7 +121,12 @@ export function PhotographyPage() {
         </div>
       </section>
 
-      <section className="photography-index" aria-labelledby="photography-index-title">
+      <section
+        className="photography-index"
+        aria-labelledby="photography-index-title"
+        data-motion-label="Image index"
+        data-motion-tone="ice"
+      >
         <div className="photography-index__heading">
           <p className="eyebrow">Image index / {String(visibleItems.length).padStart(2, '0')}</p>
           <h2 id="photography-index-title">Observations in light, motion, and texture.</h2>
@@ -138,7 +149,12 @@ export function PhotographyPage() {
         </div>
       </section>
 
-      <section className="photo-masonry" aria-live="polite">
+      <section
+        className="photo-masonry"
+        aria-live="polite"
+        data-motion-label="Observations"
+        data-motion-tone="violet"
+      >
         {visibleItems.map((item, index) => (
           <button
             className={`photo-card photo-card--${item.orientation}`}

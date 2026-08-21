@@ -17,9 +17,7 @@ export function ProjectPage() {
   useDocumentTitle(project?.title ?? 'Page not found', project?.seo?.description);
 
   useEffect(() => {
-    const navigationState = location.state as { fromGuide?: boolean } | null;
-
-    if (!navigationState?.fromGuide && !location.hash) {
+    if (!location.hash) {
       return;
     }
 
@@ -44,6 +42,12 @@ export function ProjectPage() {
   }
 
   const category = getCategory(project.category);
+  const categoryTone =
+    project.category === 'digital-experience'
+      ? 'acid'
+      : project.category === 'industrial-experience'
+        ? 'ice'
+        : 'violet';
   const categoryProjects = getProjectsByCategory(project.category);
   const hasProjectContext = Boolean(
     project.contribution || project.methods?.length || project.collaborators?.length,
@@ -65,7 +69,11 @@ export function ProjectPage() {
     <div
       className={`page-shell project-page project-page--${project.category} project-page--${project.depth}`}
     >
-      <section className={`project-hero theme-${project.theme}`}>
+      <section
+        className={`project-hero theme-${project.theme}`}
+        data-motion-label={project.title}
+        data-motion-tone={categoryTone}
+      >
         <span className="project-hero__number" aria-hidden="true">
           {String(currentIndex + 1).padStart(2, '0')}
         </span>
@@ -96,7 +104,12 @@ export function ProjectPage() {
         <ProjectVisual project={project} context="hero" />
       </section>
 
-      <section className="project-summary" aria-label="Project facts">
+      <section
+        className="project-summary"
+        aria-label="Project facts"
+        data-motion-label="Project facts"
+        data-motion-tone="violet"
+      >
         <div>
           <span>Year</span>
           <strong>{project.year ?? 'TBD'}</strong>
@@ -120,7 +133,12 @@ export function ProjectPage() {
       </section>
 
       {hasProjectContext ? (
-        <section className="project-at-a-glance" aria-labelledby="at-a-glance-title">
+        <section
+          className="project-at-a-glance"
+          aria-labelledby="at-a-glance-title"
+          data-motion-label="At a glance"
+          data-motion-tone="coral"
+        >
           <div className="project-at-a-glance__heading">
             <p className="eyebrow">At a glance</p>
             <h2 id="at-a-glance-title" tabIndex={-1}>
@@ -151,7 +169,12 @@ export function ProjectPage() {
       ) : null}
 
       {project.metrics ? (
-        <section className="metric-panel" aria-label="Project metrics">
+        <section
+          className="metric-panel"
+          aria-label="Project metrics"
+          data-motion-label="Evidence"
+          data-motion-tone="acid"
+        >
           {project.metrics.map((metric) => (
             <div className="metric-card" key={metric.label}>
               <strong>{metric.value}</strong>
@@ -165,7 +188,12 @@ export function ProjectPage() {
       <MarkdownCaseStudy project={project} />
 
       {relatedWriting ? (
-        <aside className="related-writing" aria-label="Related writing">
+        <aside
+          className="related-writing"
+          aria-label="Related writing"
+          data-motion-label="Related reading"
+          data-motion-tone="ice"
+        >
           <p className="eyebrow">Related reading</p>
           <div>
             <span>{relatedWriting.theme}</span>
@@ -178,7 +206,12 @@ export function ProjectPage() {
         </aside>
       ) : null}
 
-      <nav className="project-next-nav" aria-label="Project navigation">
+      <nav
+        className="project-next-nav"
+        aria-label="Project navigation"
+        data-motion-label="Continue exploring"
+        data-motion-tone="violet"
+      >
         <Link to={`/project/${previousProject.slug}`}>
           <span>Previous</span>
           <strong>{previousProject.title}</strong>
