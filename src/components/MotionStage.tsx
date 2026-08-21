@@ -17,6 +17,9 @@ interface Particle {
 }
 
 const sceneTones = ['acid', 'ice', 'violet', 'coral'];
+const backgroundParticleCount = 128;
+const backgroundParticleMinOrbit = 40;
+const backgroundParticleOrbitSpan = 320;
 
 const revealSelector = [
   '.page-shell > section',
@@ -62,7 +65,9 @@ function deterministicValue(index: number, offset: number) {
 
 function createParticles(count: number): Particle[] {
   return Array.from({ length: count }, (_, index) => ({
-    orbit: 28 + deterministicValue(index, 1) * 170,
+    orbit:
+      backgroundParticleMinOrbit +
+      deterministicValue(index, 1) * backgroundParticleOrbitSpan,
     phase: deterministicValue(index, 2) * Math.PI * 2,
     speed: 0.45 + deterministicValue(index, 3) * 0.9,
     size: 0.75 + deterministicValue(index, 4) * 2.2,
@@ -329,7 +334,7 @@ export function MotionStage() {
       return undefined;
     }
 
-    const particles = createParticles(76);
+    const particles = createParticles(backgroundParticleCount);
     const ambientMotionEnabled = !['/writing', '/contact'].includes(location.pathname);
     let drawFrame = 0;
     let isPageVisible = !document.hidden;
