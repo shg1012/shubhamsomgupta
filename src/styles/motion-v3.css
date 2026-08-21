@@ -308,18 +308,27 @@ body::before {
   z-index: 1;
 }
 
-/* Replaceable 3D proxy. It uses CSS geometry now and shares the same scroll
-   contract that a future GLB viewer will consume. */
+/* Zero Brush turntable. The tall section creates one native-scroll rotation;
+   its sticky frame releases at the end without intercepting wheel or touch. */
 .motion-object-lab {
   --motion-scene-rotation: 0deg;
   --motion-scene-offset: 0px;
+  --model-turn-progress: 0;
+  --model-turn-angle: 0deg;
   position: relative;
+  min-height: clamp(1240px, 185svh, 1800px);
+  margin: clamp(86px, 11vw, 160px) 0;
+}
+
+.motion-object-lab__sticky {
+  position: sticky;
+  top: 96px;
   display: grid;
-  min-height: clamp(650px, 80vh, 840px);
+  height: min(780px, calc(100svh - 116px));
+  min-height: 560px;
   grid-template-columns: minmax(0, 0.82fr) minmax(420px, 1.18fr);
   gap: clamp(36px, 7vw, 110px);
   align-items: center;
-  margin: clamp(86px, 11vw, 160px) 0;
   padding: clamp(34px, 6vw, 84px);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--ice) 28%, var(--rule));
@@ -330,7 +339,7 @@ body::before {
     color-mix(in srgb, var(--canvas-raised) 94%, transparent);
 }
 
-.motion-object-lab::before {
+.motion-object-lab__sticky::before {
   position: absolute;
   inset: 18px;
   content: '';
@@ -357,12 +366,25 @@ body::before {
   letter-spacing: -0.06em;
 }
 
-.motion-object-lab__copy > p:not(.eyebrow) {
+.motion-object-lab__copy > p:not(.eyebrow, .motion-object-lab__instruction) {
   max-width: 590px;
   margin: 0;
   color: var(--ink-muted);
   font-size: clamp(1rem, 1.4vw, 1.16rem);
   line-height: 1.65;
+}
+
+.motion-object-lab__copy .motion-object-lab__instruction {
+  max-width: 430px;
+  margin: 0;
+  padding-left: 13px;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 760;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-left: 2px solid var(--ice);
 }
 
 .motion-object-lab__legend {
@@ -386,7 +408,8 @@ body::before {
 
 .motion-object-stage {
   position: relative;
-  min-height: 520px;
+  height: 100%;
+  min-height: 500px;
   perspective: 1100px;
   transform-style: preserve-3d;
 }
@@ -428,11 +451,15 @@ body::before {
   position: absolute;
   top: 50%;
   left: 50%;
+  z-index: 1;
   width: min(470px, 90%);
   aspect-ratio: 1;
+  pointer-events: none;
   border-radius: 50%;
-  transform: translate(-50%, -50%) rotateX(64deg) rotateZ(var(--motion-scene-rotation));
+  opacity: 0.76;
+  transform: translate(-50%, -50%) rotateX(64deg) rotateZ(var(--model-turn-angle));
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .motion-object-orbit__ring {
@@ -469,77 +496,93 @@ body::before {
     translateY(var(--particle-lift));
 }
 
-.motion-object-proxy {
+.motion-object-viewer {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 112px;
-  height: 330px;
-  transform:
-    translate(-50%, -50%)
-    rotateX(-54deg)
-    rotateY(var(--motion-scene-rotation))
-    rotateZ(8deg);
-  transform-style: preserve-3d;
-  filter: drop-shadow(0 34px 34px rgba(0, 0, 0, 0.24));
+  inset: 28px 0 44px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
 }
 
-.motion-object-proxy span {
+.motion-object-viewer::after {
   position: absolute;
+  bottom: 7%;
   left: 50%;
-  display: block;
+  z-index: -1;
+  width: min(72%, 420px);
+  height: 12%;
+  content: '';
+  pointer-events: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ice) 18%, transparent);
+  filter: blur(24px);
   translate: -50% 0;
 }
 
-.motion-object-proxy__head {
-  top: 0;
-  width: 78px;
-  height: 88px;
-  border: 1px solid color-mix(in srgb, var(--ice) 78%, white 12%);
-  border-radius: 28px 28px 19px 19px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.46), transparent 38%),
-    linear-gradient(160deg, color-mix(in srgb, var(--ice) 66%, transparent), rgba(26, 48, 50, 0.76));
-  box-shadow:
-    inset -12px -8px 18px rgba(0, 0, 0, 0.18),
-    0 0 42px color-mix(in srgb, var(--ice) 28%, transparent);
-  transform: translateZ(30px);
+.motion-object-model,
+.motion-object-viewer__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  background: transparent;
+  filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.2));
 }
 
-.motion-object-proxy__neck {
-  top: 78px;
-  width: 34px;
-  height: 76px;
-  border: 1px solid color-mix(in srgb, var(--ice) 44%, var(--rule));
-  border-radius: 18px;
-  background: linear-gradient(90deg, #263a3b, color-mix(in srgb, var(--ice) 54%, #152020), #1a292a);
-  transform: translateZ(14px);
+.motion-object-model {
+  --poster-color: transparent;
+  touch-action: pan-y;
 }
 
-.motion-object-proxy__body {
-  bottom: 0;
-  width: 98px;
-  height: 196px;
-  border: 1px solid color-mix(in srgb, var(--violet-editorial) 56%, var(--rule));
-  border-radius: 44px 44px 30px 30px;
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.36), transparent 24%),
-    linear-gradient(150deg, color-mix(in srgb, var(--violet-editorial) 58%, #243033), #17201f 72%);
-  box-shadow:
-    inset -18px -12px 28px rgba(0, 0, 0, 0.22),
-    0 0 52px color-mix(in srgb, var(--violet-editorial) 18%, transparent);
-  transform: translateZ(22px);
+.motion-object-viewer__poster {
+  max-width: 92%;
+  max-height: 88%;
 }
 
-.motion-object-proxy__core {
-  bottom: 72px;
-  width: 22px;
-  height: 52px;
-  border: 1px solid color-mix(in srgb, var(--acid) 78%, white 8%);
-  border-radius: 999px;
-  background: var(--acid);
-  box-shadow: 0 0 28px color-mix(in srgb, var(--acid) 52%, transparent);
-  transform: translateZ(44px);
+.motion-object-turntable {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 18px;
+  align-items: center;
+}
+
+.motion-object-turntable__status,
+.motion-object-turntable__degrees {
+  color: var(--ink);
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.motion-object-turntable__degrees {
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.motion-object-turntable__track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ice) 18%, var(--rule));
+}
+
+.motion-object-turntable__progress {
+  position: absolute;
+  inset: 0;
+  background: var(--ice);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ice) 48%, transparent);
+  scale: var(--model-turn-progress) 1;
+  transform-origin: left center;
+  will-change: scale;
 }
 
 .conference-collage.motion-scene .conference-collage__image:nth-child(odd),
@@ -586,7 +629,7 @@ body.lightbox-open .motion-stage__hud {
     opacity: 0.34;
   }
 
-  .motion-object-lab {
+  .motion-object-lab__sticky {
     grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
   }
 }
@@ -612,6 +655,13 @@ body.lightbox-open .motion-stage__hud {
   }
 
   .motion-object-lab {
+    min-height: auto;
+  }
+
+  .motion-object-lab__sticky {
+    position: relative;
+    top: auto;
+    height: auto;
     min-height: auto;
     grid-template-columns: 1fr;
   }
@@ -643,10 +693,13 @@ body.lightbox-open .motion-stage__hud {
 
   .motion-object-lab {
     margin: 64px 0;
+  }
+
+  .motion-object-lab__sticky {
     padding: 28px 20px;
   }
 
-  .motion-object-lab::before {
+  .motion-object-lab__sticky::before {
     inset: 10px;
   }
 
@@ -655,15 +708,15 @@ body.lightbox-open .motion-stage__hud {
   }
 
   .motion-object-stage {
-    min-height: 390px;
+    min-height: 420px;
   }
 
   .motion-object-orbit {
     width: min(360px, 104%);
   }
 
-  .motion-object-proxy {
-    scale: 0.78;
+  .motion-object-viewer {
+    inset: 18px 0 44px;
   }
 
   .motion-enabled .motion-reveal {
@@ -683,6 +736,17 @@ body.lightbox-open .motion-stage__hud {
     opacity: 0.18;
   }
 
+  .motion-object-lab {
+    min-height: auto;
+  }
+
+  .motion-object-lab__sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: auto;
+  }
+
   .motion-enabled .page-shell,
   .motion-enabled .motion-reveal,
   .motion-enabled .motion-reveal.is-motion-visible,
@@ -696,7 +760,6 @@ body.lightbox-open .motion-stage__hud {
   }
 
   .motion-object-orbit,
-  .motion-object-proxy,
   .page-hero.motion-scene :is(.category-hero__number, .project-hero__number, .not-found-hero__number),
   .conference-collage.motion-scene .conference-collage__image,
   .photography-hero.motion-scene .photography-hero__collage figure {
@@ -727,7 +790,7 @@ body.lightbox-open .motion-stage__hud {
 
   .motion-stage__axis,
   .motion-stage__hud,
-  .motion-object-lab,
+  .motion-object-lab__sticky,
   .motion-object-stage__label {
     border: 1px solid CanvasText;
     background: Canvas;
