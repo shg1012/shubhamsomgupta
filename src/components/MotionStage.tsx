@@ -20,6 +20,9 @@ const sceneTones = ['acid', 'ice', 'violet', 'coral'];
 const backgroundParticleCount = 128;
 const backgroundParticleMinOrbit = 40;
 const backgroundParticleOrbitSpan = 320;
+const ambientOrbitDurationMs = 5_000;
+const ambientOrbitCycleMs = 8_000;
+const ambientOrbitRestMs = ambientOrbitCycleMs - ambientOrbitDurationMs;
 
 const revealSelector = [
   '.page-shell > section',
@@ -337,6 +340,10 @@ export function MotionStage() {
     const particles = createParticles(backgroundParticleCount);
     const ambientMotionEnabled = !['/writing', '/contact'].includes(location.pathname);
     let drawFrame = 0;
+    let ambientFrame = 0;
+    let ambientRestartTimer = 0;
+    let ambientCycleStartedAt = 0;
+    let ambientRotation = 0;
     let isPageVisible = !document.hidden;
     let width = 1;
     let height = 1;
@@ -364,7 +371,7 @@ export function MotionStage() {
       const pointerY = pointerRef.current.y * 18;
 
       particles.forEach((particle, index) => {
-        const angle = particle.phase + scrollRotation * particle.speed;
+        const angle = particle.phase + ambientRotation + scrollRotation * particle.speed;
         const depth = (Math.sin(angle) + 1) / 2;
         const orbit = particle.orbit * (0.54 + depth * 0.5);
         const x = axisX + Math.cos(angle) * orbit + pointerX * depth;
@@ -397,6 +404,7 @@ export function MotionStage() {
     const requestDraw = () => {
       if (
         drawFrame ||
+        ambientFrame ||
         !isPageVisible ||
         document.body.classList.contains('lightbox-open')
       ) {
@@ -409,9 +417,56 @@ export function MotionStage() {
       });
     };
 
+    const animateAmbientOrbit = (timestamp: number) => {
+      ambientFrame = 0;
+
+      if (!isPageVisible) {
+        return;
+      }
+
+      const orbitProgress = clamp((timestamp - ambientCycleStartedAt) / ambientOrbitDurationMs);
+      const easedProgress = 0.5 - Math.cos(orbitProgress * Math.PI) / 2;
+      ambientRotation = easedProgress * Math.PI * 2;
+
+      if (!document.body.classList.contains('lightbox-open')) {
+        draw();
+      }
+
+      if (orbitProgress < 1) {
+        ambientFrame = window.requestAnimationFrame(animateAmbientOrbit);
+      } else {
+        ambientRestartTimer = window.setTimeout(() => {
+          ambientCycleStartedAt = performance.now();
+          ambientRotation = 0;
+          ambientFrame = window.requestAnimationFrame(animateAmbientOrbit);
+        }, ambientOrbitRestMs);
+      }
+    };
+
+    const startAmbientOrbit = () => {
+      window.cancelAnimationFrame(ambientFrame);
+      window.clearTimeout(ambientRestartTimer);
+      ambientCycleStartedAt = performance.now();
+      ambientRotation = 0;
+      ambientFrame = window.requestAnimationFrame(animateAmbientOrbit);
+    };
+
+    const stopAmbientOrbit = () => {
+      window.cancelAnimationFrame(ambientFrame);
+      window.clearTimeout(ambientRestartTimer);
+      ambientFrame = 0;
+      ambientRestartTimer = 0;
+    };
+
     const onVisibilityChange = () => {
       isPageVisible = !document.hidden;
-      if (isPageVisible) draw();
+
+      if (isPageVisible) {
+        if (ambientMotionEnabled) startAmbientOrbit();
+        draw();
+      } else {
+        stopAmbientOrbit();
+      }
     };
 
     const onResize = () => {
@@ -429,6 +484,7 @@ export function MotionStage() {
     draw();
     window.addEventListener('resize', onResize, { passive: true });
     if (ambientMotionEnabled) {
+      startAmbientOrbit();
       window.addEventListener('scroll', requestDraw, { passive: true });
       window.addEventListener('pointermove', requestDraw, { passive: true });
     }
@@ -437,6 +493,7 @@ export function MotionStage() {
     return () => {
       themeObserver.disconnect();
       window.cancelAnimationFrame(drawFrame);
+      stopAmbientOrbit();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', requestDraw);
       window.removeEventListener('pointermove', requestDraw);
