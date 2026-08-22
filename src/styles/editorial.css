@@ -729,7 +729,9 @@ body:has(.hero-section--intro) .nav-shell {
   color: var(--paper);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--editorial-radius);
-  background: radial-gradient(circle at 82% 8%, rgba(211, 255, 72, 0.12), transparent 26%), #111510;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(211, 255, 72, 0.12), transparent 26%),
+    color-mix(in srgb, #111510 70%, transparent);
 }
 
 .conference-collage h2 {
