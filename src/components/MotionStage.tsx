@@ -474,10 +474,10 @@ export function MotionStage() {
       draw();
     };
 
-    const themeObserver = new MutationObserver(draw);
-    themeObserver.observe(document.documentElement, {
+    const motionToneObserver = new MutationObserver(draw);
+    motionToneObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme', 'data-motion-tone'],
+      attributeFilter: ['data-motion-tone'],
     });
 
     resizeCanvas();
@@ -491,7 +491,7 @@ export function MotionStage() {
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
-      themeObserver.disconnect();
+      motionToneObserver.disconnect();
       window.cancelAnimationFrame(drawFrame);
       stopAmbientOrbit();
       window.removeEventListener('resize', onResize);
