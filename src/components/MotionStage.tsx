@@ -25,7 +25,8 @@ const ambientOrbitCycleMs = 8_000;
 const ambientOrbitRestMs = ambientOrbitCycleMs - ambientOrbitDurationMs;
 
 const revealSelector = [
-  '.page-shell > section',
+  // Keep the full case-study article visible; its smaller children reveal independently.
+  '.page-shell > section:not(.case-study-stack)',
   '.page-shell > aside',
   '.page-shell > nav',
   '.section-header > *',
@@ -261,7 +262,8 @@ export function MotionStage() {
               }
             });
           },
-          { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
+          // A zero threshold prevents unusually tall targets from becoming impossible to reveal.
+          { rootMargin: '0px 0px -10% 0px', threshold: 0 },
         );
       }
 
