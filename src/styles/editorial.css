@@ -271,7 +271,8 @@ body:has(.hero-section--intro) .nav-shell {
   border-radius: var(--editorial-radius);
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--acid) 8%, transparent), transparent 32%),
-    linear-gradient(315deg, rgba(186, 169, 255, 0.1), transparent 35%), var(--canvas-raised);
+    linear-gradient(315deg, rgba(186, 169, 255, 0.1), transparent 35%),
+    color-mix(in srgb, var(--canvas-raised) 70%, transparent);
 }
 
 .hero-section::before {
