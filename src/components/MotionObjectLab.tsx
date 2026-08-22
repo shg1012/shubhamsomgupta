@@ -236,9 +236,6 @@ export function MotionObjectLab() {
             testing. Follow the spatial study, then open the case study for the evidence and
             unresolved limits.
           </p>
-          <p className="motion-object-lab__instruction">
-            Scroll through one complete turn. The page continues naturally after 360°.
-          </p>
           <ul className="motion-object-lab__legend" aria-label="Case study evidence">
             <li>Functioning prototype</li>
             <li>39 ideas</li>

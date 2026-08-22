@@ -366,25 +366,12 @@ body::before {
   letter-spacing: -0.06em;
 }
 
-.motion-object-lab__copy > p:not(.eyebrow, .motion-object-lab__instruction) {
+.motion-object-lab__copy > p:not(.eyebrow) {
   max-width: 590px;
   margin: 0;
   color: var(--ink-muted);
   font-size: clamp(1rem, 1.4vw, 1.16rem);
   line-height: 1.65;
-}
-
-.motion-object-lab__copy .motion-object-lab__instruction {
-  max-width: 430px;
-  margin: 0;
-  padding-left: 13px;
-  color: var(--ink);
-  font-size: 0.72rem;
-  font-weight: 760;
-  line-height: 1.5;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border-left: 2px solid var(--ice);
 }
 
 .motion-object-lab__legend {
@@ -751,8 +738,7 @@ body.lightbox-open .motion-stage__hud {
   .motion-enabled .motion-reveal,
   .motion-enabled .motion-reveal.is-motion-visible,
   .motion-enabled .hero-section--intro .hero-copy,
-  .motion-enabled .hero-section--intro .hero-portrait,
-  .motion-enabled .hero-section--intro .hero-note {
+  .motion-enabled .hero-section--intro .hero-portrait {
     opacity: 1 !important;
     animation: none !important;
     translate: none !important;

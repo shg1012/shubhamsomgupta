@@ -67,11 +67,6 @@ export function Hero() {
           <strong>Healthcare, services &amp; complex systems</strong>
         </figcaption>
       </figure>
-
-      <aside className="hero-note">
-        <span>Design spine</span>
-        <p>Context → evidence → insight → experiment → outcome.</p>
-      </aside>
     </section>
   );
 }
