@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "lockfile:validate": "node scripts/validate-lockfile-registry.mjs",
     "content:validate": "node scripts/validate-content.mjs",
     "prebuild": "npm run content:validate",
     "build": "tsc -b && vite build",
