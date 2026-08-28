@@ -1,6 +1,6 @@
 # Motion portfolio reference research
 
-Date: 20 August 2026  
+Date: 20 August 2026
 Scope: first-party portfolio and studio websites only. The goal is not to copy their visual identities, but to identify motion patterns that can strengthen Shubham's existing editorial, evidence-led portfolio.
 
 ## Executive recommendation
