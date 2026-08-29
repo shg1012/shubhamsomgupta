@@ -171,7 +171,7 @@ export function MarkdownCaseStudy({ project }: MarkdownCaseStudyProps) {
           <span>Contents</span>
           {headings.map((heading) => (
             <a
-              href={`#/project/${project.slug}#${heading.id}`}
+              href={`#${heading.id}`}
               key={heading.id}
               onClick={(event) => {
                 event.preventDefault();

@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { MotionStage } from './components/MotionStage';
+import { RouteSeo } from './components/RouteSeo';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 
 const AboutPage = lazy(() =>
@@ -96,6 +97,7 @@ function RouteLoadingFallback() {
 export default function App() {
   return (
     <>
+      <RouteSeo />
       <RouteEffects />
       <MotionStage />
       <div className="portfolio-underlay">

@@ -20,13 +20,9 @@ export function MotionObjectLab() {
   const degreeRef = useRef<HTMLSpanElement>(null);
   const progressRef = useRef(0);
   const [isNearViewport, setIsNearViewport] = useState(false);
-  const [viewerRuntimeReady, setViewerRuntimeReady] = useState(
-    () => typeof customElements !== 'undefined' && Boolean(customElements.get('model-viewer')),
-  );
+  const [viewerRuntimeReady, setViewerRuntimeReady] = useState(false);
   const [modelState, setModelState] = useState<ModelState>('poster');
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');

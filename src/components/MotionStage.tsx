@@ -108,12 +108,8 @@ export function MotionStage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0 });
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  const [compactCanvas, setCompactCanvas] = useState(() =>
-    window.matchMedia('(max-width: 760px)').matches,
-  );
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [compactCanvas, setCompactCanvas] = useState(false);
   const [activeScene, setActiveScene] = useState<ActiveScene>({
     index: 0,
     count: 1,
