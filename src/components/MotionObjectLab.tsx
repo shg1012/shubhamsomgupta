@@ -17,7 +17,6 @@ export function MotionObjectLab() {
   const stickyRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const modelRef = useRef<ModelViewerElement | null>(null);
-  const degreeRef = useRef<HTMLSpanElement>(null);
   const progressRef = useRef(0);
   const [isNearViewport, setIsNearViewport] = useState(false);
   const [viewerRuntimeReady, setViewerRuntimeReady] = useState(false);
@@ -147,12 +146,7 @@ export function MotionObjectLab() {
       progressRef.current = progress;
       const angle = progress * 360;
 
-      section.style.setProperty('--model-turn-progress', progress.toFixed(4));
       section.style.setProperty('--model-turn-angle', `${angle.toFixed(2)}deg`);
-
-      if (degreeRef.current) {
-        degreeRef.current.textContent = `${String(Math.round(angle))}°`;
-      }
 
       if (modelRef.current) {
         modelRef.current.cameraOrbit = `${(baseCameraTheta + angle).toFixed(2)}deg 72deg 118%`;
@@ -179,15 +173,6 @@ export function MotionObjectLab() {
   }, [reducedMotion, viewerRuntimeReady]);
 
   const shouldRenderModel = isNearViewport && !reducedMotion && viewerRuntimeReady;
-  const statusText = reducedMotion
-    ? 'Static model view'
-    : modelState === 'ready'
-      ? 'Scroll to rotate'
-      : modelState === 'error'
-        ? 'Static fallback shown'
-        : modelState === 'loading'
-          ? 'Loading 3D model'
-          : '3D loads as you approach';
 
   const modelViewer = shouldRenderModel
     ? createElement('model-viewer', {
@@ -229,14 +214,8 @@ export function MotionObjectLab() {
           <p>
             Zero Brush is a 2019 functioning academic concept prototype developed through waste
             research, 39 documented ideas, physical prototypes, CAD, and two-person formative
-            testing. Follow the spatial study, then open the case study for the evidence and
-            unresolved limits.
+            testing.
           </p>
-          <ul className="motion-object-lab__legend" aria-label="Case study evidence">
-            <li>Functioning prototype</li>
-            <li>39 ideas</li>
-            <li>2 test participants</li>
-          </ul>
           <Link className="text-action" to="/project/zero-brush">
             Open the Zero Brush case study
             <ArrowRightIcon />
@@ -281,15 +260,6 @@ export function MotionObjectLab() {
             ) : null}
           </div>
 
-          <div className="motion-object-turntable">
-            <span className="motion-object-turntable__status">{statusText}</span>
-            <span className="motion-object-turntable__degrees" ref={degreeRef}>
-              0°
-            </span>
-            <span className="motion-object-turntable__track">
-              <span className="motion-object-turntable__progress" />
-            </span>
-          </div>
         </div>
       </div>
     </section>
