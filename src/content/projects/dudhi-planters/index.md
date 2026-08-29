@@ -57,7 +57,7 @@ metrics:
     qualification: "Documented project output"
 seo:
   description: >-
-    Planter Design: Dudhi Industries is a 2019 end-to-end industrial-design project spanning planter collection development, 3D-printed R&D, branding, marketing materials, manufacture, and sales-catalogue release.
+    Dudhi Planters is a 2019 industrial-design project spanning collection development, 3D-printed R&D, branding, manufacture, and a released sales catalogue.
 draft: false
 order: 65
 cardSize: "medium"
@@ -124,11 +124,11 @@ The work moved from product and concept exploration through R&D with 3D-printed 
 
 ![Dudhi Planters catalogue spread 26.](./images/CATALOG-26.webp)
 
-![Dudhi Planters catalogue spread 27.](./images/CATALOG-27.webp)
+![Dudhi Planters catalogue spread 27.](./images/CATALOG-27-optimized.webp)
 
 ![Dudhi Planters catalogue spread 28.](./images/CATALOG-28.webp)
 
-![Dudhi Planters catalogue spread 29.](./images/CATALOG-29.webp)
+![Dudhi Planters catalogue spread 29.](./images/CATALOG-29-optimized.webp)
 
 ![Dudhi Planters catalogue spread 30.](./images/CATALOG-30.webp)
 

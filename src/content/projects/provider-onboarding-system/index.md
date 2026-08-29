@@ -49,10 +49,10 @@ star:
   action: "Synthesised survey, interview, journey-mapping, brainstorming, task-flow, storyboard, sitemap, wireframe, and high-fidelity concept materials into a guided coffee-selection experience."
   result: "Produced a documented concept with a mood-led entry point, blend selection, ground and weight choices, bag customisation, cart, checkout, and confirmation stages. No launch or behavioural outcome is evidenced in the supplied materials."
 hero:
-  image: "./images/royal-coffee-hero.png"
+  image: "./images/royal-coffee-hero.webp"
   alt: "Royal Coffee landing-page concept with personalised branded coffee cups."
 thumbnail:
-  image: "./images/royal-coffee-hero.png"
+  image: "./images/royal-coffee-hero.webp"
   alt: "Royal Coffee landing-page concept with personalised branded coffee cups."
 metrics:
   - value: "41"
@@ -116,7 +116,7 @@ The source record also does not establish participant recruitment, consent, raw 
 
 The presentation records a mixed discovery approach: a 13-question survey with 41 participants, a user-interview guide, benchmarking, personas, a journey map, brainstorming, and synthesis into design directions. The qualitative material highlighted uncertainty about coffee origin, taste, aroma, and whether an online choice would be enjoyable without touching or tasting the product.
 
-![Photograph of the ideation board used to collect coffee research, product and experience ideas.](./images/ideation-board.jpg "Ideation board: supplied working photograph")
+![Photograph of the ideation board used to collect coffee research, product and experience ideas.](./images/ideation-board.webp "Ideation board: supplied working photograph")
 
 ## Key findings
 
@@ -128,11 +128,11 @@ The presentation records a mixed discovery approach: a 13-question survey with 4
 
 The sitemap separates the experience into Home Page, Coffee, Coffee Products, Experience, My Account, and Footer. Under the coffee path, the documented flow proceeds from **Coffee Product** to **Mood Selection**, **Add Extra Blend**, **Choose Grind Type**, **Choose Weight**, and **Customise / Add Picture**. Shopping then continues through cart, checkout, delivery, payment, and confirmation.
 
-![Hand-drawn sitemap and purchase flow for the Royal Coffee concept.](./images/site-map.jpg "Sitemap and purchase flow: supplied working photograph")
+![Hand-drawn sitemap and purchase flow for the Royal Coffee concept.](./images/site-map.webp "Sitemap and purchase flow: supplied working photograph")
 
 The storyboard also captures the experience from discovery to purchase: seeing a social-media ad, visiting the site, selecting a mood, choosing a base and extra blend, customising the product, choosing weight, adding it to the cart, and enjoying the coffee.
 
-![Hand-drawn storyboard of the mood-led coffee-selection and purchase flow.](./images/storyboard-flow.jpg "Storyboard: supplied working photograph")
+![Hand-drawn storyboard of the mood-led coffee-selection and purchase flow.](./images/storyboard-flow.webp "Storyboard: supplied working photograph")
 
 ## Design principles
 

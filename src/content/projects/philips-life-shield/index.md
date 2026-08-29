@@ -68,7 +68,7 @@ thumbnail:
   alt: "Philips Life Shield mobile emergency-care concept."
 seo:
   description: >-
-    Philips Life Shield is a 2020 industrial-design internship concept for a modular mobile emergency-care platform, developed through workflow research, ergonomics, ideation, CAD, and visualisation.
+    A 2020 industrial-design concept for a modular mobile emergency-care platform, developed through workflow research, ergonomics, ideation, CAD, and visualisation.
 draft: false
 order: 70
 cardSize: "small"

@@ -8,7 +8,16 @@ export const PERSON_NAME = 'Shubham Som Gupta';
 
 const DEFAULT_IMAGE = '/images/home-shubham-matterhorn.webp';
 const DEFAULT_DESCRIPTION =
-  'Portfolio of Shubham Som Gupta, a senior UX designer simplifying complex healthcare, service, and product experiences through research, systems thinking, and visual craft.';
+  'Shubham Som Gupta is a senior UX designer simplifying complex healthcare, service, and product experiences through research, systems thinking, and visual craft.';
+
+const categoryDescriptions: Record<string, string> = {
+  'digital-experience':
+    'Digital UX case studies by Shubham Som Gupta across healthcare, enterprise platforms, workflow design, research synthesis, and design systems.',
+  'industrial-experience':
+    'Industrial design case studies by Shubham Som Gupta connecting physical products, operational workflows, field research, and service delivery.',
+  'branding-and-identity':
+    'Brand, identity, and retail work by Shubham Som Gupta across visual systems, creative direction, launches, editorial design, and physical touchpoints.',
+};
 
 type StructuredData = Record<string, unknown> | Record<string, unknown>[];
 
@@ -158,7 +167,7 @@ const staticRoutes: SeoRoute[] = [
 
 const categoryRoutes: SeoRoute[] = categories.map((category) => {
   const path = `/work/${category.slug}/`;
-  const description = `${category.description} Capabilities include ${category.capabilities.join(', ')}.`;
+  const description = categoryDescriptions[category.slug] ?? category.description;
 
   return {
     path,

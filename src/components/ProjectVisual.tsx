@@ -30,11 +30,18 @@ export function ProjectVisual({ project, context = 'card' }: ProjectVisualProps)
           alt={project.thumbnailAlt}
           loading={loading}
           decoding="async"
+          fetchPriority={context === 'hero' ? 'high' : 'auto'}
         />
       ) : (
         <>
           <div className="artifact-frame">
-            <img src={image} alt={project.thumbnailAlt} loading={loading} decoding="async" />
+            <img
+              src={image}
+              alt={project.thumbnailAlt}
+              loading={loading}
+              decoding="async"
+              fetchPriority={context === 'hero' ? 'high' : 'auto'}
+            />
           </div>
         </>
       )}

@@ -86,7 +86,9 @@ const projectSchema = z
       .optional(),
     seo: z
       .object({
-        description: requiredString,
+        description: requiredString.max(180, {
+          message: 'Keep search descriptions concise (180 characters or fewer).',
+        }),
       })
       .strict(),
     draft: z.boolean(),

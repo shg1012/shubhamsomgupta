@@ -209,7 +209,7 @@ The team assembled and tested a real multirotor aircraft rather than stopping at
 
 The available photographs show the prototype on the ground, workshop integration, team assembly, and outdoor flight preparation. They confirm a working flying prototype, but they do not provide a formal test protocol or measured wildfire-detection results.
 
-![Workshop, outdoor testing, team, and final-prototype photographs.](./images/team-and-testing.jpg "Building and testing the integrated prototype")
+![Workshop, outdoor testing, team, and final-prototype photographs.](./images/team-and-testing.webp "Building and testing the integrated prototype")
 
 ## Final prototype
 

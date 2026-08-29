@@ -80,7 +80,7 @@ metrics:
     qualification: "Average rating before the redesign"
 seo:
   description: >-
-    Humanising the LT-20 Classic is a research-led CNC lathe redesign concept combining operator ergonomics, safety constraints, manufacturing realities, CAD, rendering, and a physical appearance model.
+    A research-led CNC lathe redesign connecting operator ergonomics, safety, manufacturing constraints, CAD, rendering, and a physical appearance model.
 draft: false
 order: 60
 cardSize: "medium"
