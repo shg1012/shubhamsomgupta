@@ -14,7 +14,7 @@ export function ProjectPage() {
   const location = useLocation();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const project = getProject(projectSlug ?? '');
-  useDocumentTitle(project?.title ?? 'Page not found', project?.seo?.description);
+  useDocumentTitle(project?.title ?? 'Page not found');
 
   useEffect(() => {
     if (!location.hash) {
